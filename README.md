@@ -1,47 +1,47 @@
-# Portas da Cegonha (Stork Doors)
+# 황새의 문 | Portas da Cegonha
 
-A small harbour town on an invented bit of the Algarve, playable in a phone browser. No account, no feed, no typing between players.
+포르투갈 알가르브에 있는 가상의 작은 항구를 천천히 둘러보는 브라우저 게임입니다. 낚시와 도예, 산책과 사진 찍기를 즐기고, 배를 만들어 겨울 축제가 열리는 페어 레인으로 떠날 수 있습니다. [YnotZer0의 원작](https://github.com/YnotZer0/cais)을 바탕으로 화면과 대사를 한국어로 옮긴 비공식 번역입니다. [영어 원문](README.en.md)
 
-## Put it online with GitHub Pages
+![PC 화면: 항구에 처음 도착한 뒤 아메리쿠와 대화](preview-ko.png)
 
-1. Upload every file in this folder to the top level of a repository. On the free plan the repository has to be public.
-2. Open **Settings**, then **Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then your branch and **/ (root)**. Save.
-3. After a minute or two the page shows its address, usually `https://YOURNAME.github.io/REPOSITORY/`.
+## 플레이하기
 
-Moving it into a repository that already has a website? Put the files in their own folder and open that folder's address.
+1. **밖으로 나가기**를 눌러 항구로 들어갑니다.
+2. 휴대폰에서는 가고 싶은 곳을 누르거나 누른 채 움직입니다. PC에서는 방향키 또는 WASD로 걷고 E 또는 스페이스로 가까운 물건을 살펴볼 수 있습니다.
+3. 수첩에서 주운 물건과 갈매기가 써 본 속임수를 확인하고, 카메라로 찍은 게임 속 장면을 집의 사진 벽에 걸어 보세요.
+4. 배를 완성하면 겨울 축제로 갈 수 있습니다. 눈사람을 완성하고 손을 잡으면 네온 도시 스태틱 로가 열립니다.
 
-## Static Row\n\nFinish the big snowman and take his hand. In the neon city, five circuit puzzles switch the districts back on. Progress is shared.\n\n## Homes and shops\n\nYou have a cottage at the fayre (far-left red door) and a sky flat in Static Row (the HOME tower). Photo wall and records are in both. Every Static Row door opens.\n\n## The magic starfish\n\nWhile the boat is unfinished, a starfish wanders the quay beside it. Chase it for about ten seconds, until it tires, and it offers to finish the boat in one go.\n\n## The winter fayre
+## 구현된 시스템
 
-Sail there once the boat is finished. Four buildings open: the Woolpack, bakery, post office and toy shop. A parade comes down the lane every three minutes (or ring the bell), and three lantern jobs change each day.
+| 시스템 | 내용 |
+| --- | --- |
+| 항구 탐험 | 포구, 부두, 등대, 염전과 가게를 걷고 다양한 주민에게 말을 겁니다. |
+| 작업과 수집 | 낚싯줄 타이밍, 그물 끌기, 도자기 물레, 소금 모으기와 배 만들기 등의 활동이 있습니다. |
+| 겨울 축제 | 페어 레인에서 코코넛 맞히기, 군밤 굽기, 거위 데려오기, 눈사람 굴리기를 즐깁니다. |
+| 네온 도시 | 정전이 난 구역의 회로를 수리하고 가게와 도시 게시판을 둘러봅니다. |
+| 사진과 저장 | 이 기기의 브라우저에 진행 상황과 게임 속 사진을 저장합니다. 브라우저 데이터를 지우면 저장이 사라집니다. |
+| 가족 링크 | 계정을 만들거나 공개방에 들어가지 않고 링크를 가진 아는 사람과 같은 시간에 접속할 수 있습니다. 원작 기준 최대 네 명이며 연락처 검색은 없습니다. |
 
-## Playing together
+## 가족 링크 안내
 
-1. Open the address on your phone, tap **Step outside**, then the people button at the top right, then **Make a family link**.
-2. Send that link privately, to people you know in real life.
-3. Everyone needs to have it open at the same time to meet.
+가족 링크는 현실에서 아는 사람에게만 비공개로 보내세요. `#f=` 뒤의 코드는 공개 저장소, 게시물, 공유 스크린샷에 넣지 마세요. 원작은 Trystero로 기기 간 연결을 시도합니다. 네트워크 환경에 따라 연결이 안 될 수 있으며, 먼저 같은 Wi-Fi에서 시도해 볼 수 있습니다. 위치 정보는 요청하지 않습니다. 게임의 실시간 날씨는 플레이어의 위치가 아니라 포르투갈 파루 고정 기준입니다.
 
-**Never put the family link in the repository or anywhere public.** The part after `#f=` is the key. If it gets out, tap **Make a new link** and send the new one.
+## 기술과 로컬 실행
 
-## For a parent or guardian
+```sh
+python3 -m http.server 8000
+```
 
-- A family link holds four people at most, and each gets their own house. Nobody can come in unless the owner answers the door. There is no search, lobby or list of players.
-- Players choose a name from a fixed list and speak in eight set phrases. There is no message box, voice or camera.
-- A photo is turned into a picture 22 dots by 22 on the phone. The photo itself is not sent or kept. A friend can be sent only the dots.
-- Progress, drawings and polaroids are saved in that phone's browser. Clearing browser data deletes them. Polaroids are pictures of the game, never of the room, and are not sent to anyone.
-- Players can build a small home page on the old computer, but only from set titles, messages and stickers.
-- Players' phones connect directly, so each can technically see the other's internet address. Public relay and connection-lookup servers help them find each other; the game data itself is encrypted between the phones.
-- The game asks Open-Meteo for the weather in Faro. It never asks for the player's location.
-- Links to Wikipedia open the ordinary website. Songs open as a search in Spotify, YouTube or Apple Music, outside the game and under those services' own rules.
-- In the pottery, players make pots from shapes, set colours and set names, with no typing or drawing. A pot put on the community shelf is shared with the family link; each person can have three there and there are twelve places.
-- The boat on the slip is built together over several days, with one delivery a day shown on the notice board. When she's launched she sails to Fayre Lane, a winter village. Nothing expires if nobody plays.
-- Players can hand each other a Spotify playlist link. Nothing else can be pasted, and the playlist page may show its owner's Spotify profile name.
-- Gaspar the gull tries harmless versions of common persuasion tricks. Asking "what did the gull try today?" is a good way in to a real conversation.
-- In Portugal, Linha Internet Segura is 800 21 90 90, free and confidential, working days 8:00 to 23:00.
+서버를 연 다음 브라우저에서 `http://localhost:8000`을 열면 됩니다. 별도 번들 과정은 필요 없습니다. 웹 호스팅에서는 HTTPS를 쓰세요.
 
-## If two phones don't find each other
+- `index.html`과 `font.css`: 제목 화면, 터치 UI, 접근성 이름과 한국어 글꼴
+- `art.js`, `cais.js`, `game.js`: Canvas 2D 픽셀 아트, 항구 맵, 이동과 모달·저장 로직
+- `fayre.js`, `village.js`, `snow.js`, `city.js`, `shops.js`: 지역, 건물, 눈사람과 도시 회로 활동
+- `family.js`, `net.js`: 가족 링크와 참가자 상태
+- `ko.js`: 화면에 표시되는 말·행동 이름을 번역합니다. 세이브와 교환 메시지에 들어가는 원래 키는 그대로 유지합니다.
 
-Try the same Wi-Fi first. Some mobile networks block direct connections, and this version has no fallback server.
+현재 배포판은 시작 화면, 항구의 핵심 메뉴와 첫 대사, 주요 상호작용, 겨울 축제·눈사람·도시의 주요 이름과 안내를 한국어로 표시합니다. 일부 NPC 대사, 미니게임 문구, 게임 속 간판과 고유명은 원문으로 남습니다. PC와 390×740 터치 뷰포트에서 시작, 첫 대화, 설정, 수첩, 가족 링크 화면과 기존 저장을 확인했습니다. 실제 폰 두 대를 사용한 연결은 아직 확인하지 않았습니다.
 
-## Credits
+## 라이선스와 크레딧
 
-Live link: [Trystero](https://github.com/dmotz/trystero), MIT licence. Lettering: Gabarito and VT323, SIL Open Font License. Weather: [Open-Meteo](https://open-meteo.com/), CC BY 4.0.
+원작은 [MIT](LICENSE)입니다. [Trystero](LICENSE-trystero.txt), [Gabarito](LICENSE-gabarito.txt), [VT323](LICENSE-vt323.txt), [Noto Sans KR](LICENSE-harbor-ko.txt)의 각 라이선스를 포함했습니다. 날씨 데이터: [Open-Meteo](https://open-meteo.com/), CC BY 4.0.
