@@ -631,11 +631,30 @@ const KO = (() => {
 });
  Object.assign(words, {"Today’s three lanterns": "오늘의 등불 세 개", "Lit:": "불을 켰어요:", "I’m in it": "나도 나오기", "Just the view": "풍경만 찍기", "At home": "집에서", "Inside Lua & Sal": "루아 이 살 안에서", "In the record shop": "레코드 가게에서", "In the pottery": "도예 공방에서", "At the winter fayre": "겨울 축제에서", "In Static Row": "스태틱 로에서", "Out paddling with Bóia": "보이아와 노를 저으며", "Out on the water": "물 위에서", "The quay": "부두", "The beach": "해변", "Along the lagoon": "석호 옆"});
  const rules=[["^(?:Talk to |Say hello to )(.+)$", "$1에게 말 걸기"], ["^Wave to (.+)$", "$1에게 손 흔들기"], ["^Knock at (.+)[’']s$", "$1의 집 두드리기"], ["^Fix circuit (.+)$", "회로 $1 수리"], ["^Look at junction box (.+)$", "분전함 $1 보기"], ["^Who[’']s here: (.+)$", "접속 상태: $1"], ["^(.+) is here$", "$1 님이 접속 중이에요"], ["^(\\d+) friends are here$", "친구 $1명이 접속 중이에요"], ["^(\\d+) of (\\d+) lamps lit\\.$", "램프 $2개 중 $1개 켜짐"], ["^Now playing: (.+)$", "재생 중: $1"]].map(([a,b])=>[new RegExp(a,'u'),b]);
+ Object.assign(words, {
+  'Fayre notice board':'겨울 축제 게시판','Parade':'퍼레이드','On its way down the lane now.':'지금 마을길을 따라 오고 있어요.',
+  'Build the big snowman':'큰 눈사람 만들기','Finish him and he’ll take you somewhere new. What either of you finds counts.':'눈사람을 완성하면 새로운 곳으로 데려다줘요. 둘 중 누구든 재료를 찾으면 함께 반영됩니다.',
+  'Body.':'몸통.','Head.':'머리.','Carrot nose.':'당근 코.','Scarf.':'목도리.','Hat.':'모자.','Twig arms.':'나뭇가지 팔.','Coal eyes.':'숯 눈.',
+  'Morning':'아침','Day':'낮','Evening':'저녁','Night':'밤','Dawn':'새벽','Dusk':'해 질 녘',
+  'Today':'오늘','Missing goose':'사라진 거위','Found. Thank you, whoever you are.':'찾았어요. 찾아주신 분께 감사해요.',
+  'the red door at the far end':'맨 끝의 빨간 문 옆','Power the city':'도시에 전기 공급하기','On:':'복구 완료:','Next:':'다음:','Also today':'오늘의 다른 소식',
+  'Follow the pink arrow to the next junction box.':'분홍 화살표를 따라 다음 분전함으로 가세요.'
+ });
+ rules.push(
+  [/^In about (\d+) minutes?, or ring the bell by the lane\.$/u,'약 $1분 후에 와요. 길가의 종을 울려도 돼요.'],
+  [/^On the lane, left of the big tree\. Push it along the dashes to the ring\. (\d+)% there\.$/u,'큰 나무 왼쪽 길에 있어요. 점선을 따라 둥근 표시까지 밀어요. $1% 왔어요.'],
+  [/^Fresh snow today\. It’s at the far right of the lane\. (\d+)% there\.$/u,'오늘 새 눈이 왔어요. 길 오른쪽 끝에 있어요. $1% 왔어요.'],
+  [/^Jobs done by either of you count\. Lantern stamps so far: (\d+)\.$/u,'둘 중 누구든 완료하면 함께 반영됩니다. 지금까지 모은 등불 도장: $1개.'],
+  [/^(\d+) of 5 districts are on\. What either of you fixes stays fixed for both\.$/u,'다섯 구역 중 $1곳에 불이 들어왔어요. 둘 중 누구든 고치면 두 사람에게 적용됩니다.'],
+  [/^All lit\. Each day one box browns out\. Sparks collected: (\d+)\.$/u,'모두 켜졌어요. 날마다 분전함 하나가 약해져요. 모은 스파크: $1개.'],
+  [/^Mrs Pym, white, furious\. Last seen (.+)\.$/u,(_,place)=>'흰 거위 핌 부인, 몹시 화가 난 상태예요. 마지막 목격 장소: '+text(place)+'.']
+ );
  const text = value => {
   if(typeof value!=='string'||!value) return value;
   if(Object.hasOwn(words,value)) return words[value];
   const trim=value.trim(); if(Object.hasOwn(words,trim)) return value.replace(trim,words[trim]);
-  for(const [r,to] of rules) if(r.test(value)) return value.replace(r,to);
+  if(trim.endsWith('.')&&Object.hasOwn(words,trim.slice(0,-1)))return value.replace(trim,words[trim.slice(0,-1)]+'.');
+  for(const [r,to] of rules) if(r.test(trim)) return value.replace(trim,() => trim.replace(r,to));
   return value;
  };
  const tree = root => {
