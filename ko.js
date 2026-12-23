@@ -732,8 +732,32 @@ const KO = (() => {
   'Paint with light. Drag your finger.':'손가락을 끌어 빛으로 그림을 그려요.','Leave it up':'그림 남기기','Wipe it':'지우기','See you':'또 봐요','Cheers':'고마워요','Bent fork':'휘어진 포크','Bottle':'병','Tin can':'깡통','Banana skin':'바나나 껍질','Tea leaves':'찻잎','Yoghurt tub':'요구르트 용기','Bike chain':'자전거 체인','Plastic':'플라스틱','Metal':'금속','Compost':'퇴비','E-waste':'폐전자제품','Stop':'그만하기','Tap stars to join them up. Then send it into the sky.':'별을 눌러 연결한 뒤 하늘에 띄워요.','Send it up':'하늘에 띄우기',
   'Back out into the snow':'눈밭으로 나가기','Play darts':'다트 하기','Play noughts and crosses':'틱택토 하기','Ask for a parcel to deliver':'배달할 소포 받기','Build a wooden toy':'나무 장난감 만들기','Set a tune in a music box':'오르골에 곡 넣기','Build a bowl':'국수 한 그릇 만들기','Build a companion':'동반 로봇 만들기','Get a glow fitting':'조명 장치 고르기','Catch some sunlight':'햇빛 모으기','Use the printer':'프린터 쓰기','Sort the recycling':'재활용품 분류하기','Visit the seed library':'씨앗 도서관 가기','Make a constellation':'별자리 만들기','Play the beat machine':'비트 기계 연주하기'
  });
+ Object.assign(words, {
+  'Fingers first, then nose. The log shifts and settles.':'손가락이 먼저 따뜻해지고, 다음은 코예요. 장작이 자리를 잡아요.',
+  'Ring the bell by the lane if you can’t wait for the parade.':'퍼레이드를 기다리기 어렵다면 길가의 종을 울려 보세요.',
+  'Darts is free. Losing to me at noughts and crosses is also free.':'다트는 무료야. 나한테 틱택토로 지는 것도 무료고.',
+  'The landlord’s the one in the sleigh. Don’t tell the little ones.':'썰매에 탄 건 주인장이야. 어린애들한테 말하면 안 돼.',
+  'Cinnamon, orange peel, and something just on the edge of burnt.':'계피, 오렌지 껍질, 그리고 살짝 그을리기 직전의 냄새.',
+  'Build one and leave it. Somebody small will find it.':'하나 만들어 두고 가렴. 어린 누군가가 찾을 거야.',
+  'I made a rocket once. It’s still up there, presumably.':'예전에 폭죽을 하나 만들었지. 아마 아직 저 위 어딘가에 있을 거야.',
+  'Go into the Woolpack':'울팩 들어가기','Go into the bakery':'빵집 들어가기','Go into the post office':'우체국 들어가기','Go into the toy shop':'장난감 가게 들어가기','Go into Groove and Son':'그루브 앤 선 들어가기','Go into your cottage':'내 오두막 들어가기',
+  'Ring the parade bell':'퍼레이드 종 울리기','Cut a sprig of holly':'호랑가시나무 가지 꺾기','Leave a nut for the squirrels':'다람쥐에게 견과 남겨두기','It’s already coming. Look up the lane.':'이미 오고 있어요. 마을길 저쪽을 보세요.','Clang. The parade sets off from the right.':'땡. 퍼레이드가 오른쪽에서 출발해요.','Leave the rest of this one for the birds.':'나머지는 새들에게 남겨 두세요.',
+  'In the post office':'우체국에서','In the bakery':'빵집에서','In the toy shop':'장난감 가게에서','In the Woolpack':'울팩에서','It will play when you come into the shop.':'가게에 들어오면 이 곡이 나올 거예요.','On the shelf, with the others.':'다른 물건들과 함께 선반에 있어요.',
+  'The fire spits. Your fingers come back one at a time.':'불씨가 튀어요. 손가락에 하나씩 감각이 돌아와요.','Flick through the winter crates':'겨울 음반 넘겨 보기','Put a record in the window':'창가 스피커에서 음반 틀기','A jacket that used to be a tent. It suits somebody.':'이 재킷은 한때 텐트였어요. 누군가에게 잘 어울리겠죠.','Every label says who had it last. This one says “a good dancer”.':'라벨마다 전에 누가 썼는지 적혀 있어요. 여기에는 “춤을 잘 추던 사람”이라고 쓰여 있네요.',
+  'Escama has the other end. Pull as the float crosses the middle.':'에스카마가 반대쪽을 잡았어요. 찌가 가운데를 지날 때 당기세요.','Throw the little ones back':'작은 물고기 놓아주기','Order something':'무언가 주문하기','Asked. Give them a second.':'부탁했어요. 잠시만 기다려요.', 'Leave them to it':'일을 방해하지 않기'
+ });
  const doorColour={blue:'파란',green:'초록',red:'빨간',purple:'보라색',yellow:'노란',white:'흰'};
  rules.push(
+  [/^A wreath wants three sprigs of holly\. You have (\d+)\. The bushes around the green are full of it\.$/u,'리스를 만들려면 호랑가시나무 가지 세 개가 필요해요. 지금 $1개 있어요. 마을 잔디밭 둘레의 덤불에 많이 있어요.'],
+  [/^A sprig with berries\. You have (\d+)\.$/u,'열매가 달린 가지를 얻었어요. 지금 $1개 있어요.'],
+  [/^She looks at (.+), looks at you, and decides you’ll do\. She’ll follow you now\.$/u,'보이아가 $1 님과 널 번갈아 보고 네가 괜찮다고 판단했어요. 이제 널 따라올 거예요.'],
+  [/^(\d+) throws\. She’s not tired\. Are you\?$/u,'$1번 던졌어요. 보이아는 지치지 않았어요. 너는요?'],
+  [/^Bóia’s off with (.+)\. Stroke her to call her back\.$/u,'보이아는 지금 $1 님과 함께 있어요. 쓰다듬어서 다시 부르세요.'],
+  [/^(.+) (?:are|is) on the rope with you\. Pull as the float crosses the middle\.$/u,'$1 님도 밧줄을 잡았어요. 찌가 가운데를 지날 때 당기세요.'],
+  [/^Up she comes! Sardines, mostly, and one very surprised cuttlefish\. You and (.+) did that\. The little ones go back\.( And there’s old rope here for your seams\.)?$/u,(_,mate,rope)=>'그물이 올라와요! 대부분 정어리인데 깜짝 놀란 갑오징어도 한 마리 있어요. '+mate+' 님과 함께 해냈어요. 작은 녀석들은 놓아줘요.'+(rope?' 배 틈을 메울 낡은 밧줄도 나왔어요.':'')],
+  [/^(.+) is behind the counter\. (.+) is having a sit down\.$/u,'$1 님이 계산대를 보고 있어요. $2 님은 잠깐 쉬고 있고요.'],
+  [/^(.+) is ready\. Fayre Lane is down the coast and round a corner that isn’t on any map\.$/u,'$1 출항 준비가 끝났어요. 해안을 따라가서 어디에도 지도에 없는 모퉁이를 돌면 페어 레인이에요.'],
+  [/^“Come in!” (.+) has opened the door\.$/u,'“들어와요!” $1 님이 문을 열었어요.'],
   [/^The boat: (.+) \((\d+) of (\d+)\)$/u,(_,job,done,total)=>'배 만들기: '+text(job[0].toUpperCase()+job.slice(1))+' ('+done+'/'+total+')'],
   [/^Customer (\d+) of (\d+)$/u,'손님 $1 / $2'],
   [/^Letter (\d+) of (\d+)$/u,'편지 $1 / $2'],
